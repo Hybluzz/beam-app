@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simply Supported Beam · NFD / SFD / BMD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Simply Supported Beam</h1>
+      <p>Support reactions and NFD / SFD / BMD. All calculations run in Python on the server.</p>
+    </header>
+
+    <form id="calc-form" novalidate>
+      <section class="block">
+        <h2>Beam</h2>
+        <div class="row single">
+          <label class="field">
+            <span class="lbl">Total length <i>L</i></span>
+            <span class="inp"><input id="L" type="number" step="any" inputmode="decimal" required><em>m</em></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Distributed loads</h2>
+          <button type="button" class="ghost" data-add="dist">+ Add</button>
+        </div>
+        <p class="hint">Partial UDL from x<sub>start</sub> to x<sub>end</sub>. q &gt; 0 acts downward.</p>
+        <div class="rows" id="rows-dist"></div>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Point loads</h2>
+          <button type="button" class="ghost" data-add="point">+ Add</button>
+        </div>
+        <p class="hint">Angle θ is measured from the +X axis (90° = straight down, 0° = to the right). Position x is measured from support A.</p>
+        <div class="rows" id="rows-point"></div>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Point moments</h2>
+          <button type="button" class="ghost" data-add="moment">+ Add</button>
+        </div>
+        <p class="hint">M &gt; 0 acts clockwise. Position x is measured from support A.</p>
+        <div class="rows" id="rows-moment"></div>
+      </section>
+
+      <div id="errors" class="errors" role="alert" hidden>
+        <ul></ul>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="calc-btn" class="primary">Calculate</button>
+        <button type="button" id="reset-btn" class="ghost">Reset</button>
+      </div>
+    </form>
+
+    <section id="results" hidden>
+      <div class="out-block">
+        <h2>Results</h2>
+        <div id="summary" class="summary"></div>
+      </div>
+
+      <div class="out-block">
+        <h2>Step-by-step</h2>
+        <div id="steps"></div>
+      </div>
+
+      <div class="out-block">
+        <h2>Diagrams</h2>
+        <figure>
+          <img id="plot" alt="Normal force, shear force and bending moment diagrams">
+        </figure>
+        <div class="plot-actions">
+          <button type="button" id="download-btn" class="ghost">Download Plot (PNG)</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Units: kN, m, kN/m, kN·m (tonne-based inputs also work if used consistently).
+      Bending moment is plotted positive downward.
+    </footer>
+  </main>
+
+  <template id="tpl-dist">
+    <div class="row" data-kind="dist">
+      <label class="field"><span class="lbl">q</span>
+        <span class="inp"><input name="q" type="number" step="any" inputmode="decimal" required><em>kN/m</em></span></label>
+      <label class="field"><span class="lbl">x<sub>start</sub></span>
+        <span class="inp"><input name="x_start" type="number" step="any" inputmode="decimal" required><em>m</em></span></label>
+      <label class="field"><span class="lbl">x<sub>end</sub></span>
+        <span class="inp"><input name="x_end" type="number" step="any" inputmode="decimal" required><em>m</em></span></label>
+      <button type="button" class="remove" aria-label="Remove row" title="Remove">×</button>
+    </div>
+  </template>
+
+  <template id="tpl-point">
+    <div class="row" data-kind="point">
+      <label class="field"><span class="lbl">P</span>
+        <span class="inp"><input name="P" type="number" step="any" inputmode="decimal" required><em>kN</em></span></label>
+      <label class="field"><span class="lbl">θ</span>
+        <span class="inp"><input name="theta" type="number" step="any" inputmode="decimal" required><em>°</em></span></label>
+      <label class="field"><span class="lbl">x</span>
+        <span class="inp"><input name="x" type="number" step="any" inputmode="decimal" required><em>m</em></span></label>
+      <button type="button" class="remove" aria-label="Remove row" title="Remove">×</button>
+    </div>
+  </template>
+
+  <template id="tpl-moment">
+    <div class="row" data-kind="moment">
+      <label class="field"><span class="lbl">M</span>
+        <span class="inp"><input name="M" type="number" step="any" inputmode="decimal" required><em>kN·m</em></span></label>
+      <label class="field"><span class="lbl">x</span>
+        <span class="inp"><input name="x" type="number" step="any" inputmode="decimal" required><em>m</em></span></label>
+      <button type="button" class="remove" aria-label="Remove row" title="Remove">×</button>
+    </div>
+  </template>
+</body>
+</html>

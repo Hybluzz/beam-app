@@ -1,0 +1,12 @@
+# Netlify hosts only the static frontend (public/).
+# /calculate is proxied to the Python backend (Flask + Matplotlib) hosted elsewhere.
+# Replace YOUR-BACKEND-URL with the URL of your deployed backend (no trailing slash).
+
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "/calculate"
+  to = "https://YOUR-BACKEND-URL/calculate"
+  status = 200
+  force = true
