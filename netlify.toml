@@ -7,6 +7,6 @@
 
 [[redirects]]
   from = "/calculate"
-  to = "https://YOUR-BACKEND-URL/calculate"
+  to = "https://beam-app-svqgfg.fly.dev/"
   status = 200
   force = true
